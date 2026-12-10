@@ -21,7 +21,7 @@ router = Router()
 logger = logging.getLogger(__name__)
 
 URL_REGEX = re.compile(r'https?://[^\s<>"]+')
-CODE_REGEX = re.compile(r'\b\d{4,8}\b')
+CODE_REGEX = re.compile(r'\b\d{3}[- ]?\d{3}\b|\b\d{4,8}\b')
 
 # Словарь фоновых задач: user_id -> asyncio.Task
 _polling_tasks: dict[int, asyncio.Task] = {}
