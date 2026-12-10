@@ -129,8 +129,7 @@ async def cmd_newmail(message: Message, lang: str) -> None:
     
     await msg.edit_text(
         f"<b>✅ Почта успешно создана!</b>\n\n"
-        f"<b>✅ Почта доступна в разделе \"✅ Мои почты\"</b>",
-        reply_markup=main_menu(lang)
+        f"<b>✅ Почта доступна в разделе \"✅ Мои почты\"</b>"
     )
     _start_polling(uid, message.bot)
 
