@@ -72,11 +72,11 @@ async def main() -> None:
     # порядок: Language -> Ban -> Throttle
     dp.message.middleware(LanguageMiddleware())
     dp.message.middleware(BanMiddleware())
-    dp.message.middleware(ThrottlingMiddleware(rate=config.throttle_rate))
+    # dp.message.middleware(ThrottlingMiddleware(rate=config.throttle_rate))
 
     dp.callback_query.middleware(LanguageMiddleware())
     dp.callback_query.middleware(BanMiddleware())
-    dp.callback_query.middleware(ThrottlingMiddleware(rate=config.throttle_rate))
+    # dp.callback_query.middleware(ThrottlingMiddleware(rate=config.throttle_rate))
 
     dp.include_router(handlers_admin.router)
     dp.include_router(handlers_user.router)
